@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pompeia — A erupção do Vesúvio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17130f}
+#stage{position:absolute;width:1080px;height:1920px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;background:#e8dcc2;color:#29231c}
+.scene{position:absolute;inset:0;padding:100px 78px;opacity:0;visibility:hidden;transition:opacity 1s ease}
+.scene.active{opacity:1;visibility:visible}
+.paper{position:absolute;inset:0;pointer-events:none;z-index:8;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.kicker{font:600 25px 'EB Garamond';letter-spacing:5px;color:#984832;text-transform:uppercase;position:relative;z-index:4}
+h1{font:900 90px/.98 'Playfair Display';letter-spacing:-3px;margin:45px 0 25px;position:relative;z-index:4}
+h1 em{color:#984832;font-style:normal}
+.photo{position:absolute;left:85px;top:520px;width:910px;height:900px;overflow:hidden;box-shadow:18px 22px 0 rgba(40,30,20,.18);border:12px solid #f0e5d0;transform:rotate(-2deg);background:#625343}
+.photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.28) contrast(1.08) saturate(.78);animation:zoom 12s ease-in-out infinite alternate}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,15,10,.35),transparent 45%);pointer-events:none}
+.copy{position:absolute;left:90px;right:90px;bottom:190px;font:500 48px/1.12 'EB Garamond';z-index:5}
+.copy strong{color:#984832;font-weight:600}
+.number{position:absolute;right:80px;top:300px;font:900 170px 'Playfair Display';color:rgba(152,72,50,.16)}
+.caption{position:absolute;left:100px;top:1450px;font:italic 27px 'EB Garamond';color:#6e5c48;z-index:5}
+.stamp{position:absolute;right:80px;bottom:95px;border:3px solid #984832;color:#984832;padding:10px 17px;font:700 20px 'EB Garamond';letter-spacing:3px;transform:rotate(-6deg);z-index:5}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes enter{from{transform:translateY(45px);opacity:0}to{transform:translateY(0);opacity:1}}
+.scene.active h1,.scene.active .copy{animation:enter 1s both}
+.controls{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+button{background:#29231c;color:#f0e5d0;border:1px solid #b28a48;padding:12px 20px;font-size:16px;cursor:pointer}
+#counter{color:#f0e5d0;font:16px Arial;align-self:center}
+@media(max-width:1080px),(max-height:1920px){
+#stage{--scale:min(calc(100vw / 1080),calc(100vh / 1920))}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scene active">
+<div class="kicker">Arquivo histórico · Império Romano</div>
+<h1>UMA CIDADE<br>À SOMBRA DO<br><em>VESÚVIO</em></h1>
+<div class="number">79</div>
+<div class="photo"><img src="https://loremflickr.com/1000/1200/pompeii,italy,ruins?lock=21" alt="Ruínas de Pompeia"></div>
+<div class="caption">Baía de Nápoles · Itália</div>
+<div class="copy">Uma cidade romana vivia sua rotina aos pés de um vulcão. Até que, em 79 d.C., <strong>o Vesúvio entrou em erupção.</strong></div>
+<div class="stamp">POMPEIA · 79 D.C.</div>
+</section>
+<section class="scene">
+<div class="kicker">Capítulo I · O início</div>
+<h1>O CÉU<br>COMEÇA A<br><em>ESCURECER</em></h1>
+<div class="number">01</div>
+<div class="photo"><img src="https://loremflickr.com/1000/1200/volcano,eruption?lock=22" alt="Erupção vulcânica"></div>
+<div class="caption">Uma coluna de cinzas sobe sobre a região</div>
+<div class="copy">Uma enorme coluna de gases, cinzas e fragmentos vulcânicos subiu sobre a região. O dia começou a parecer noite.</div>
+<div class="stamp">A ERUPÇÃO</div>
+</section>
+<section class="scene">
+<div class="kicker">Capítulo II · A chuva vulcânica</div>
+<h1>AS CINZAS<br>COMEÇAM A<br><em>CAIR</em></h1>
+<div class="number">02</div>
+<div class="photo"><img src="https://loremflickr.com/1000/1200/volcanic,ash,stones?lock=23" alt="Material vulcânico"></div>
+<div class="caption">Pedra-pomes e cinzas cobrem a cidade</div>
+<div class="copy">Pedaços de pedra-pomes e cinzas caíam sem parar. Telhados começaram a ceder sob o peso do material acumulado.</div>
+<div class="stamp">A CIDADE SOTERRADA</div>
+</section>
+<section class="scene">
+<div class="kicker">Capítulo III · O perigo aumenta</div>
+<h1>NINGUÉM<br>ESTAVA<br><em>SEGURO</em></h1>
+<div class="number">03</div>
+<div class="photo"><img src="https://loremflickr.com/1000/1200/pompeii,archaeology,ruins?lock=24" alt="Ruínas arqueológicas"></div>
+<div class="caption">A cidade enfrentava uma situação cada vez mais grave</div>
+<div class="copy">Enquanto alguns tentavam fugir, outros procuravam abrigo. Mas a erupção ainda reservava sua fase mais devastadora.</div>
+<div class="stamp">O PERIGO AVANÇA</div>
+</section>
+<section class="scene">
+<div class="kicker">Capítulo IV · As correntes piroclásticas</div>
+<h1>UMA ONDA<br>DE CALOR<br><em>EXTREMO</em></h1>
+<div class="number">04</div>
+<div class="photo"><img src="https://loremflickr.com/1000/1200/volcano,ash,cloud?lock=25" alt="Nuvem vulcânica"></div>
+<div class="caption">Correntes de gases e material vulcânico</div>
+<div class="copy">Correntes piroclásticas — misturas extremamente quentes de gases, cinzas e fragmentos — atingiram Pompeia. Não eram rios de lava.</div>
+<div class="stamp">A CATÁSTROFE</div>
+</section>
+<section class="scene">
+<div class="kicker">Capítulo V · Séculos depois</div>
+<h1>UMA CIDADE<br>CONGELADA<br><em>NO TEMPO</em></h1>
+<div class="number">05</div>
+<div class="photo"><img src="https://loremflickr.com/1000/1200/pompeii,excavation,ruins?lock=26" alt="Escavações de Pompeia"></div>
+<div class="caption">As escavações revelaram vestígios da vida romana</div>
+<div class="copy">Séculos depois, as escavações revelaram ruas, casas, objetos e vestígios de uma cidade interrompida pela força do Vesúvio.</div>
+<div class="stamp">POMPEIA · HISTÓRIA</div>
+</section>
+<div class="paper"></div>
+</div>
+<div class="controls">
+<button onclick="previous()">← Anterior</button>
+<span id="counter">1 / 6</span>
+<button onclick="next()">Próxima →</button>
+<button onclick="togglePlay()">▶ Automático</button>
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+let current=0,timer=null;
+function show(n){
+scenes[current].classList.remove('active');
+current=(n+scenes.length)%scenes.length;
+scenes[current].classList.add('active');
+document.getElementById('counter').textContent=(current+1)+' / '+scenes.length;
+}
+function next(){show(current+1)}
+function previous(){show(current-1)}
+function togglePlay(){
+if(timer){clearInterval(timer);timer=null;return}
+timer=setInterval(next,6500);
+}
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowRight')next();
+if(e.key==='ArrowLeft')previous();
+});
+</script>
+</body>
+</html>
