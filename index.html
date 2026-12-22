@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berlim, 9 de novembro de 1989 — Bang Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9dec5;--ink:#211d19;--rust:#9b3f2b;--gold:#b38a45;--blue:#283b49}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101010}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink)}
+#world{position:absolute;inset:0;transform-origin:540px 960px;will-change:transform}
+.paper{position:absolute;inset:-200px;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .26 0 0 0 0 .18 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:360px 360px;opacity:.72}
+.grain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(28,20,14,.28) 100%);mix-blend-mode:multiply}
+.kicker{position:absolute;left:86px;top:110px;font:500 24px 'DM Mono',monospace;letter-spacing:.22em;color:var(--rust);opacity:0}
+.headline{position:absolute;left:78px;right:78px;top:180px;font:900 100px/.94 'Playfair Display',serif;letter-spacing:-.045em;opacity:0}
+.headline em{color:var(--rust);font-style:normal}
+.date{position:absolute;left:86px;top:500px;font:700 34px 'Cinzel',serif;letter-spacing:.13em;opacity:0}
+.city{position:absolute;left:86px;top:552px;font:italic 34px 'Playfair Display',serif;color:#655344;opacity:0}
+.wall-wrap{position:absolute;left:-160px;top:720px;width:1400px;height:600px;filter:drop-shadow(0 28px 18px rgba(36,25,15,.25))}
+.wall{fill:#b7a78a;stroke:#6d5d4b;stroke-width:8}
+.walltop{fill:#8e8069}
+.brick{stroke:#766852;stroke-width:5;opacity:.7}
+.crack{fill:none;stroke:#352a21;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}
+.crack-light{fill:none;stroke:#e7d5ad;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600}
+.graffiti{font:italic 52px 'Playfair Display',serif;fill:#5d4538;opacity:.75}
+.people{position:absolute;left:0;top:1100px;width:1080px;height:430px}
+.person{fill:#29333a;stroke:#1c252b;stroke-width:5}
+.flag{fill:#9a3f2b}
+.gate{position:absolute;left:245px;top:260px;width:600px;height:720px;opacity:0}
+.label{position:absolute;left:86px;bottom:170px;font:500 22px 'DM Mono',monospace;letter-spacing:.15em;color:#5c4b3b;opacity:0}
+.stamp{position:absolute;right:78px;bottom:280px;border:5px solid var(--rust);padding:18px 22px;color:var(--rust);font:700 28px 'DM Mono',monospace;letter-spacing:.08em;transform:rotate(-8deg);opacity:0}
+.torn{position:absolute;left:0;right:0;bottom:-2px;height:110px;background:linear-gradient(175deg,transparent 0 28%,#d7c7a8 29% 100%);opacity:.9}
+#dbg{display:none;position:absolute;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);width:82%;padding:12px;background:#171717;color:white;font:13px monospace}
+#dbg input{width:100%}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="world">
+  <div class="paper"></div>
+  <div class="kicker" id="kicker">ARQUIVO HISTÓRICO · ALEMANHA</div>
+  <div class="headline" id="headline">UMA CIDADE.<br><em>DOIS LADOS.</em></div>
+  <div class="date" id="date">9 DE NOVEMBRO DE 1989</div>
+  <div class="city" id="city">Berlim Oriental.</div>
+  <svg class="gate" id="gate" viewBox="0 0 600 720" aria-label="Portão de Brandemburgo em ilustração">
+   <g fill="none" stroke="#493d31" stroke-width="13">
+    <path d="M70 660V260h460v400M45 260h510M95 230h410M125 230v-45h350v45M165 185l35-55h200l35 55"/>
+    <path d="M150 660V340h300v320M205 660V390h190v270M250 660V440h100v220"/>
+    <path d="M95 260l45-80 45 80M415 260l45-80 45 80"/>
+   </g>
+   <path d="M210 120h180l-18-48H228z" fill="#9b3f2b" stroke="#493d31" stroke-width="8"/>
+   <path d="M300 35v85m-38-42h76" stroke="#493d31" stroke-width="10"/>
+  </svg>
+  <div class="wall-wrap" id="wall">
+   <svg viewBox="0 0 1400 600" width="100%" height="100%">
+    <path class="wall" d="M0 95h1400v505H0z"/>
+    <path class="walltop" d="M0 70h1400v45H0z"/>
+    <g class="brick" fill="none">
+     <path d="M0 220h1400M0 350h1400M0 480h1400M160 95v125m250 0v130m240-130v130m250-130v130m250-130v130M40 350v130m250 0v120m250-120v120m250-120v120m250-120v120m250-120v120"/>
+    </g>
+    <text x="190" y="320" class="graffiti">Freiheit</text>
+    <path id="crack" class="crack" d="M760 90l-55 90 70 65-95 85 65 80-90 90 35 100"/>
+    <path id="crack2" class="crack-light" d="M765 95l-52 87 65 65-88 83 60 80-84 88"/>
+   </svg>
+  </div>
+  <svg class="people" id="people" viewBox="0 0 1080 430">
+   <g class="person">
+    <circle cx="110" cy="175" r="42"/><path d="M55 430l12-170q43-55 86 0l18 170z"/>
+    <circle cx="245" cy="140" r="48"/><path d="M180 430l10-205q55-65 110 0l20 205z"/>
+    <circle cx="390" cy="180" r="40"/><path d="M335 430l8-165q48-52 96 0l16 165z"/>
+    <circle cx="555" cy="130" r="52"/><path d="M485 430l12-220q58-70 116 0l22 220z"/>
+    <circle cx="720" cy="170" r="43"/><path d="M660 430l10-180q50-60 100 0l20 180z"/>
+    <circle cx="880" cy="140" r="48"/><path d="M815 430l12-205q55-65 110 0l20 205z"/>
+    <circle cx="1010" cy="190" r="38"/><path d="M960 430l8-150q42-50 84 0l12 150z"/>
+   </g>
+   <path class="flag" d="M485 70h170v75H485z"/><path d="M485 70h170v25H485z" fill="#252525"/><path d="M485 120h170v25H485z" fill="#b9a37c"/>
+   <path d="M570 145v95" stroke="#493d31" stroke-width="8"/>
+  </svg>
+  <div class="label" id="label">UMA FRONTEIRA COMEÇAVA A SE ABRIR</div>
+  <div class="stamp" id="stamp">HISTÓRIA<br>EM MOVIMENTO</div>
+  <div class="torn"></div>
+ </div>
+ <div class="grain"></div>
+ <div id="dbg"><input id="scrub" type="range" min="0" max="800" value="0"><div id="clock">0.00s</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage'),world=$('#world');
+const W=1080,H=1920,DUR=8;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+const tl=gsap.timeline({paused:true});
+const cam={x:540,y:1050,z:1};
+function camera(){world.style.transform='translate('+((540-cam.x)*cam.z)+'px,'+((960-cam.y)*cam.z)+'px) scale('+cam.z+')'}
+tl.set(cam,{x:720,y:990,z:2.25,onUpdate:camera},0);
+tl.fromTo('#wall',{x:80,y:50,rotation:-1},{x:0,y:0,rotation:0,duration:1.15,ease:'power3.out'},.1);
+tl.to('#crack',{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},.45);
+tl.to('#crack2',{strokeDashoffset:0,duration:.85,ease:'power2.out'},.85);
+tl.to(cam,{x:540,y:960,z:1.12,duration:1.5,ease:'power2.inOut',onUpdate:camera},1.45);
+tl.to('#gate',{opacity:.7,duration:.7,ease:'power2.out'},2.1);
+tl.fromTo('#people',{y:90,opacity:0},{y:0,opacity:1,duration:1.05,ease:'power3.out'},2.45);
+tl.to('#kicker',{opacity:1,y:-8,duration:.45,ease:'power3.out'},3.1);
+tl.to('#headline',{opacity:1,y:0,duration:.65,ease:'power3.out'},3.35);
+tl.fromTo('#headline',{y:35},{y:0,duration:.65,ease:'power3.out'},3.35);
+tl.to('#date',{opacity:1,y:-6,duration:.5,ease:'power2.out'},4.65);
+tl.to('#city',{opacity:1,y:-5,duration:.5,ease:'power2.out'},5.05);
+tl.to('#label',{opacity:1,y:-8,duration:.5,ease:'power2.out'},5.85);
+tl.to('#stamp',{opacity:1,rotation:-8,scale:1,duration:.45,ease:'back.out(1.7)'},6.65);
+tl.to(cam,{x:540,y:960,z:1.04,duration:1.1,ease:'sine.inOut',onUpdate:camera},6.8);
+tl.eventCallback('onUpdate',()=>{if($('#scrub')){$('#scrub').value=Math.round(tl.time()*100);$('#clock').textContent=tl.time().toFixed(2)+'s'}});
+function play(){tl.play(0)}
+tl.eventCallback('onComplete',play);
+window.BANG_MOTION={duration:DUR,timeline:tl,seek:t=>tl.pause(t)};
+const q=new URLSearchParams(location.search);
+if(q.has('debug')){$('#dbg').style.display='block';$('#scrub').addEventListener('input',e=>tl.pause(Number(e.target.value)/100));}
+document.fonts.ready.then(()=>{camera();if(!q.has('clean'))play()});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause()}if(e.key.toLowerCase()==='r')play()});
+</script>
+</body>
+</html>
