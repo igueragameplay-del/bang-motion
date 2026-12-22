@@ -32,7 +32,15 @@
 .ghost{position:absolute;left:45px;top:620px;font:900 390px/.8 "Playfair Display",serif;color:rgba(52,73,86,.11);z-index:0}
 .scene .art>*{transform-box:fill-box}
 .grain{position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(36,25,17,.24) 100%);mix-blend-mode:multiply}
-#dbg{display:none;position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,850px);padding:14px 18px;background:rgba(20,18,16,.94);color:#f5ead5;border-radius:12px;font:14px monospace}
+
+.cast-layer{position:absolute;left:12px;top:260px;width:916px;height:670px;z-index:5;pointer-events:none;overflow:visible}
+.cast-layer svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(8px 13px 0 rgba(43,33,25,.16))}
+.cast-layer .skin{stroke:#2b2119;stroke-width:5;stroke-linejoin:round}
+.cast-layer .detail{fill:none;stroke:#2b2119;stroke-width:5;stroke-linecap:round}
+.cast-layer .eye{fill:#2b2119}.cast-layer .paper-label{font:700 21px Cinzel,serif;letter-spacing:2px;fill:#963e2b}
+.cast-layer .sign{stroke:#2b2119;stroke-width:6;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){.cast-layer{animation:castFloat 5s ease-in-out infinite alternate}@keyframes castFloat{from{transform:translateY(4px)}to{transform:translateY(-5px)}}}
+\n#dbg{display:none;position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,850px);padding:14px 18px;background:rgba(20,18,16,.94);color:#f5ead5;border-radius:12px;font:14px monospace}
 #dbg input{width:100%}#clock{margin-top:6px}
 </style>
 </head>
@@ -171,7 +179,47 @@
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const W=1080,H=1920,DUR=120,world=$('#world'),scenes=$$('.scene');
-function fit(){const k=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform='translate(-50%,-50%) scale('+k+')'}
+
+const castScenes=[
+ [{x:90,y:185,s:1.03,coat:'#344956',hair:'#34251e',role:'civilian',skin:'#c98e69',pose:'reach'},{x:570,y:190,s:1.02,coat:'#963e2b',hair:'#4a3024',role:'civilian',skin:'#d9a47d',pose:'reach'}],
+ [{x:105,y:190,s:1.0,coat:'#344956',hair:'#29211d',role:'official',skin:'#d2a07c'},{x:570,y:190,s:1.0,coat:'#963e2b',hair:'#5a4030',role:'official',skin:'#bd805f'}],
+ [{x:110,y:190,s:.96,coat:'#75624e',hair:'#34251e',role:'worker',skin:'#c98e69',pose:'work'},{x:600,y:190,s:.96,coat:'#344956',hair:'#2b2119',role:'worker',skin:'#d9a47d',pose:'work'}],
+ [{x:70,y:190,s:.9,coat:'#344956',hair:'#3c2922',role:'woman',skin:'#c98e69',pose:'reach'},{x:360,y:190,s:.9,coat:'#963e2b',hair:'#2b2119',role:'child',skin:'#e0b28c'},{x:650,y:190,s:.9,coat:'#75624e',hair:'#473126',role:'man',skin:'#bd805f',pose:'reach'}],
+ [{x:120,y:190,s:.96,coat:'#344956',hair:'#34251e',role:'worker',skin:'#d9a47d'},{x:600,y:190,s:.96,coat:'#963e2b',hair:'#29211d',role:'woman',skin:'#c98e69'}],
+ [{x:80,y:220,s:.82,coat:'#344956',hair:'#29211d',role:'protester',skin:'#bd805f'},{x:350,y:170,s:1.0,coat:'#963e2b',hair:'#4a3024',role:'woman',skin:'#d9a47d'},{x:650,y:220,s:.82,coat:'#75624e',hair:'#34251e',role:'protester',skin:'#c98e69'}],
+ [{x:325,y:130,s:1.15,coat:'#343c43',hair:'#b7a58a',role:'schabowski',skin:'#d7b08d'},{x:60,y:270,s:.68,coat:'#344956',hair:'#29211d',role:'journalist',skin:'#bd805f'},{x:690,y:270,s:.68,coat:'#75624e',hair:'#473126',role:'journalist',skin:'#d9a47d'}],
+ [{x:315,y:125,s:1.18,coat:'#343c43',hair:'#b7a58a',role:'schabowski',skin:'#d7b08d'},{x:80,y:280,s:.66,coat:'#344956',hair:'#29211d',role:'journalist',skin:'#bd805f'},{x:690,y:280,s:.66,coat:'#75624e',hair:'#473126',role:'journalist',skin:'#d9a47d'}],
+ [{x:40,y:240,s:.72,coat:'#344956',hair:'#29211d',role:'protester',skin:'#bd805f'},{x:300,y:190,s:.85,coat:'#963e2b',hair:'#473126',role:'woman',skin:'#d9a47d'},{x:610,y:230,s:.75,coat:'#75624e',hair:'#34251e',role:'protester',skin:'#c98e69'}],
+ [{x:80,y:190,s:.9,coat:'#344956',hair:'#29211d',role:'guard',skin:'#bd805f'},{x:610,y:190,s:.92,coat:'#963e2b',hair:'#473126',role:'woman',skin:'#d9a47d',pose:'reach'}],
+ [{x:75,y:200,s:.88,coat:'#344956',hair:'#34251e',role:'worker',skin:'#c98e69',pose:'work'},{x:360,y:170,s:.95,coat:'#963e2b',hair:'#473126',role:'woman',skin:'#d9a47d',pose:'reach'},{x:650,y:205,s:.88,coat:'#75624e',hair:'#29211d',role:'worker',skin:'#bd805f',pose:'work'}],
+ [{x:90,y:190,s:.92,coat:'#344956',hair:'#473126',role:'woman',skin:'#d9a47d',pose:'reach'},{x:370,y:235,s:.72,coat:'#b28a48',hair:'#34251e',role:'child',skin:'#e0b28c'},{x:650,y:190,s:.92,coat:'#963e2b',hair:'#29211d',role:'man',skin:'#bd805f',pose:'reach'}]
+];
+function drawPerson(p){
+ const uniform=p.role==='guard',child=p.role==='child',woman=p.role==='woman';
+ const headY=child?125:112,headR=child?48:55,bodyTop=child?180:178;
+ const hair=p.hair,coat=p.coat,skin=p.skin;
+ const arms=p.pose==='reach'
+ ? '<path d="M-48 220 Q-105 170 -112 125" stroke="'+coat+'" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M48 220 Q100 175 115 130" stroke="'+coat+'" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M-112 125l-8-25m235 30l8-25" class="skin" fill="'+skin+'"/>'
+ : p.pose==='work'
+ ? '<path d="M-48 220Q-80 265 -100 290M48 220Q90 245 120 215" stroke="'+coat+'" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M120 215l22-25" stroke="'+skin+'" stroke-width="18" stroke-linecap="round"/>'
+ : '<path d="M-48 220Q-92 260 -95 300M48 220Q92 260 95 300" stroke="'+coat+'" stroke-width="38" fill="none" stroke-linecap="round"/>';
+ let hairShape=woman
+ ? '<path d="M-57 120Q-78 20 0 15Q78 20 58 125L68 220 38 225 30 105Q0 80 -30 105L-38 225-68 220z" fill="'+hair+'" class="skin"/>'
+ : '<path d="M-57 112Q-66 22 0 24Q66 22 58 112L35 86Q0 66 -35 88z" fill="'+hair+'" class="skin"/>';
+ const hat=uniform?'<path d="M-64 65h128l-12-35h-104z" fill="#344956" class="skin"/><path d="M-70 66h140" stroke="#b28a48" stroke-width="12"/>':'';
+ const glasses=p.role==='schabowski'?'<rect x="-43" y="103" width="35" height="24" rx="7" fill="none" stroke="#2b2119" stroke-width="5"/><rect x="8" y="103" width="35" height="24" rx="7" fill="none" stroke="#2b2119" stroke-width="5"/><path d="M-8 114h16" class="detail"/>':'';
+ const tie=(p.role==='schabowski'||p.role==='official'||p.role==='journalist')?'<path d="M-12 178l12 20 12-20-6 88H-6z" fill="#963e2b" stroke="#2b2119" stroke-width="4"/>':'';
+ const scarf=woman?'<path d="M-40 178Q0 205 40 178l-8 42H-32z" fill="#b28a48" stroke="#2b2119" stroke-width="4"/>':'';
+ const childMark=child?'<path d="M-28 220h56" stroke="#b28a48" stroke-width="9"/>':'';
+ return '<g transform="translate('+p.x+' '+p.y+') scale('+p.s+')"><ellipse cx="0" cy="440" rx="78" ry="17" fill="#2b2119" opacity=".18"/><path d="M-60 185Q0 155 60 185L83 430Q0 455-83 430z" fill="'+coat+'" class="skin"/>'+arms+'<path d="M-22 160v40h44v-40" fill="'+skin+'" class="skin"/><ellipse cx="0" cy="'+headY+'" rx="'+headR+'" ry="'+(headR+8)+'" fill="'+skin+'" class="skin"/>'+hairShape+hat+'<path d="M-31 117q12-8 22 0m18 0q12-8 22 0" class="detail"/><ellipse class="eye" cx="-19" cy="121" rx="4" ry="6"/><ellipse class="eye" cx="19" cy="121" rx="4" ry="6"/><path d="M0 126l-6 22 10 2" class="detail"/><path d="M-14 158q14 10 28 0" class="detail"/>'+glasses+tie+scarf+childMark+'<path d="M-55 425l-8 50h42l12-48m36 0 12 48h42l-8-50" fill="#2b2119" stroke="#2b2119" stroke-width="5"/></g>';
+}
+castScenes.forEach((people,i)=>{
+ const host=scenes[i].querySelector('.art');
+ const layer=document.createElement('div');layer.className='cast-layer';
+ layer.innerHTML='<svg viewBox="0 0 940 670" aria-label="Personagens históricos ilustrados em estilo 2D">'+people.map(drawPerson).join('')+'</svg>';
+ host.appendChild(layer);
+});
+\nfunction fit(){const k=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform='translate(-50%,-50%) scale('+k+')'}
 addEventListener('resize',fit);fit();
 const cam={x:540,y:960,z:1},tl=gsap.timeline({paused:true});
 function applyCam(){world.style.transform='translate('+(540-cam.x*cam.z)+'px,'+(960-cam.y*cam.z)+'px) scale('+cam.z+')'}
