@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A noite em que o Muro de Berlim caiu — Bang Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eadfc8;--ink:#2b2119;--rust:#963e2b;--gold:#b28a48;--blue:#344956;--muted:#75624e}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17130f}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink)}
+#world{position:absolute;left:0;top:0;width:12960px;height:1920px;transform-origin:0 0;will-change:transform}
+.paper{position:absolute;inset:-100px;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:700px 700px;opacity:.7}
+.scene{position:absolute;top:0;width:1080px;height:1920px;overflow:hidden}
+.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(48,31,17,.22) 100%)}
+.scene:nth-of-type(odd){background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 55%)}
+.kicker{position:absolute;left:82px;top:110px;font:600 24px Cinzel,serif;letter-spacing:.16em;color:var(--rust)}
+.head{position:absolute;left:76px;right:76px;top:180px;font:800 82px/.98 "Playfair Display",serif;letter-spacing:-.035em;z-index:4}
+.head em{font-style:normal;color:var(--rust)}
+.copy{position:absolute;left:84px;right:90px;bottom:220px;font:500 47px/1.12 "EB Garamond",serif;color:var(--ink);z-index:5}
+.copy strong{color:var(--rust);font-weight:500}
+.year{position:absolute;right:65px;top:460px;font:800 190px/.8 "Playfair Display",serif;color:rgba(150,62,43,.17);letter-spacing:-.06em}
+.art{position:absolute;left:70px;top:520px;width:940px;height:950px;z-index:2;overflow:visible}
+.art svg{width:100%;height:100%;overflow:visible}
+.ink{stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fill{fill:#b9a889;stroke:var(--ink);stroke-width:8;stroke-linejoin:round}
+.rust{fill:var(--rust)}.gold{fill:var(--gold)}.blue{fill:var(--blue)}
+.note{position:absolute;right:80px;bottom:115px;font:italic 31px "EB Garamond",serif;color:var(--rust);transform:rotate(-5deg);z-index:6}
+.stamp{position:absolute;left:85px;top:1480px;border:4px solid var(--rust);padding:12px 18px;color:var(--rust);font:700 24px Cinzel,serif;letter-spacing:.12em;transform:rotate(-7deg);z-index:6}
+.ghost{position:absolute;left:45px;top:620px;font:900 390px/.8 "Playfair Display",serif;color:rgba(52,73,86,.11);z-index:0}
+.scene .art>*{transform-box:fill-box}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(36,25,17,.24) 100%);mix-blend-mode:multiply}
+#dbg{display:none;position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,850px);padding:14px 18px;background:rgba(20,18,16,.94);color:#f5ead5;border-radius:12px;font:14px monospace}
+#dbg input{width:100%}#clock{margin-top:6px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><div class="paper"></div>
+<section class="scene" style="left:0">
+ <div class="kicker">ARQUIVO HISTÓRICO · 1989</div><div class="head">UMA CIDADE<br><em>SEPARADA</em></div><div class="year">1989</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path d="M0 690H940" stroke="#75624e" stroke-width="5" stroke-dasharray="12 16"/>
+  <path class="fill" d="M40 390H900V700H40z"/><path class="ink" d="M40 390H900M40 490H900M40 590H900M180 390v100m180 0v100m180-100v100m180-100v100M90 590v110m180-110v110m180-110v110m180-110v110m90-110v110"/>
+  <path class="rust" d="M450 250l-20 90 45 65-65 75 40 60-75 80" fill="none" stroke="#963e2b" stroke-width="16"/>
+  <g fill="#344956" stroke="#2b2119" stroke-width="7"><circle cx="160" cy="790" r="34"/><path d="M115 920l8-85q37-45 74 0l10 85z"/><circle cx="775" cy="790" r="34"/><path d="M730 920l8-85q37-45 74 0l10 85z"/></g>
+  <path d="M470 210V790" stroke="#963e2b" stroke-width="5" stroke-dasharray="14 14"/>
+ </svg></div><div class="copy">Por quase três décadas, um muro dividiu uma cidade, separou famílias e simbolizou um mundo dividido.</div><div class="note">Uma fronteira no coração da Europa</div>
+</section>
+<section class="scene" style="left:1080px">
+ <div class="kicker">CAPÍTULO I · A DIVISÃO</div><div class="head">DUAS<br><em>ALEMANHAS</em></div><div class="year">1945</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path d="M70 180L470 70 870 180 820 760 470 870 120 760z" fill="#d8c8a8" stroke="#2b2119" stroke-width="9"/>
+  <path d="M470 80V860" stroke="#963e2b" stroke-width="12" stroke-dasharray="20 14"/>
+  <path d="M140 330h270v300H140z" fill="#344956" stroke="#2b2119" stroke-width="8"/><path d="M530 330h270v300H530z" fill="#b28a48" stroke="#2b2119" stroke-width="8"/>
+  <g class="ink"><path d="M205 400h140m-140 55h140m-140 55h140M595 400h140m-140 55h140m-140 55h140"/></g>
+  <text x="275" y="710" font-size="38" text-anchor="middle" fill="#2b2119">OESTE</text><text x="665" y="710" font-size="38" text-anchor="middle" fill="#2b2119">LESTE</text>
+ </svg></div><div class="copy">Depois da Segunda Guerra Mundial, Berlim foi dividida entre as potências vencedoras. De um lado, o Ocidente. Do outro, o domínio soviético.</div><div class="stamp">BERLIM · 1945</div>
+</section>
+<section class="scene" style="left:2160px">
+ <div class="kicker">AGOSTO · 1961</div><div class="head">O MURO<br><em>É ERGUIDO</em></div><div class="year">1961</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <g class="fill"><path d="M40 390H900V720H40z"/><path d="M40 350h860v55H40z"/></g>
+  <g class="ink"><path d="M40 500h860M40 610h860M170 390v110m190 0v110m190-110v110m190-110v110M75 610v110m190-110v110m190-110v110m190-110v110m190-110v110"/></g>
+  <g stroke="#2b2119" stroke-width="9" fill="none"><path d="M80 350q40-100 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0"/><path d="M90 330V180m760 150V180"/></g>
+  <g fill="#963e2b"><path d="M100 160l95-35v50l-95 35z"/><path d="M745 160l95-35v50l-95 35z"/></g>
+  <g fill="#75624e"><circle cx="270" cy="790" r="34"/><path d="M220 930l10-100q40-45 80 0l10 100z"/><circle cx="670" cy="790" r="34"/><path d="M620 930l10-100q40-45 80 0l10 100z"/></g>
+ </svg></div><div class="copy">Em agosto de 1961, o governo da Alemanha Oriental começou a erguer barreiras. O que parecia temporário se tornou uma fronteira de concreto e arame.</div><div class="note">13 de agosto de 1961</div>
+</section>
+<section class="scene" style="left:3240px">
+ <div class="kicker">VIDAS INTERROMPIDAS</div><div class="head">FAMÍLIAS<br><em>SEPARADAS</em></div><div class="year">28 ANOS</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path class="fill" d="M430 120h80v760h-80z"/>
+  <g fill="#344956" stroke="#2b2119" stroke-width="8"><circle cx="220" cy="300" r="65"/><path d="M120 700l20-280q80-110 160 0l20 280z"/><circle cx="720" cy="300" r="65"/><path d="M620 700l20-280q80-110 160 0l20 280z"/></g>
+  <path d="M300 500l130 80m210-80L510 580" stroke="#963e2b" stroke-width="14" stroke-dasharray="18 14"/>
+  <path d="M180 780q60-50 120 0m360 0q60-50 120 0" stroke="#b28a48" stroke-width="12" fill="none"/>
+ </svg></div><div class="copy">Famílias foram divididas. Amigos ficaram separados. Atravessar aquela fronteira significava enfrentar vigilância, barreiras e enormes riscos.</div><div class="note">A distância entre duas casas</div>
+</section>
+<section class="scene" style="left:4320px">
+ <div class="kicker">O BLOCO SOCIALISTA</div><div class="head">UM SISTEMA<br><em>EM CRISE</em></div><div class="year">1980s</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path d="M120 260L470 100 820 260V740L470 880 120 740z" fill="#d9c9aa" stroke="#2b2119" stroke-width="9"/>
+  <g fill="#344956" stroke="#2b2119" stroke-width="8"><path d="M210 390h180v260H210zM550 390h180v260H550z"/></g>
+  <path d="M200 330l190-90 190 90 190-90" fill="none" stroke="#963e2b" stroke-width="12"/>
+  <path d="M270 470l110 100m-110 0l110-100M570 470l110 100m-110 0l110-100" stroke="#eadfc8" stroke-width="12"/>
+  <path d="M470 120v-90m-35 40h70" stroke="#963e2b" stroke-width="12"/>
+ </svg></div><div class="copy">No final dos anos 1980, o bloco socialista enfrentava uma profunda crise. Mudanças políticas se espalhavam pelo Leste Europeu.</div><div class="stamp">MUDANÇA NO LESTE</div>
+</section>
+<section class="scene" style="left:5400px">
+ <div class="kicker">A PRESSÃO POPULAR</div><div class="head">AS RUAS<br><em>SE ENCHEM</em></div><div class="year">1989</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <g fill="#344956" stroke="#2b2119" stroke-width="7">
+   <circle cx="160" cy="580" r="40"/><path d="M105 900l10-250q45-65 90 0l15 250z"/><circle cx="330" cy="520" r="48"/><path d="M265 900l12-290q53-72 106 0l12 290z"/><circle cx="520" cy="570" r="42"/><path d="M460 900l10-255q50-68 100 0l10 255z"/><circle cx="710" cy="520" r="48"/><path d="M645 900l12-290q53-72 106 0l12 290z"/><circle cx="850" cy="590" r="38"/><path d="M800 900l8-235q42-60 84 0l8 235z"/>
+  </g>
+  <g fill="#b28a48" stroke="#2b2119" stroke-width="7"><path d="M120 220h220v180H120zM390 150h250v210H390zM690 220h180v180H690z"/></g>
+  <g fill="#2b2119" font-size="34" text-anchor="middle"><text x="230" y="290">FREIHEIT</text><text x="515" y="240">LIBERDADE</text><text x="780" y="290">MUDANÇA</text></g>
+  <path d="M230 400v100m285-140v100m265-60v100" stroke="#2b2119" stroke-width="9"/>
+ </svg></div><div class="copy">Na Alemanha Oriental, manifestações cresciam. Cada vez mais pessoas exigiam liberdade de circulação e mudanças no governo.</div><div class="note">A voz das ruas</div>
+</section>
+<section class="scene" style="left:6480px">
+ <div class="kicker">9 DE NOVEMBRO DE 1989</div><div class="head">A NOITE<br><em>DECISIVA</em></div><div class="year">09·11</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <rect x="130" y="170" width="680" height="510" rx="8" fill="#d5c4a3" stroke="#2b2119" stroke-width="10"/>
+  <rect x="180" y="220" width="580" height="85" fill="#344956"/>
+  <text x="470" y="280" font-size="42" text-anchor="middle" fill="#eadfc8">COLETIVA DE IMPRENSA</text>
+  <g fill="#75624e" stroke="#2b2119" stroke-width="7"><circle cx="470" cy="420" r="72"/><path d="M350 650l25-150q95-100 190 0l25 150z"/></g>
+  <path d="M300 720h340" stroke="#963e2b" stroke-width="12"/>
+  <path d="M470 710v110" stroke="#2b2119" stroke-width="10"/>
+  <g fill="#963e2b"><circle cx="220" cy="820" r="22"/><circle cx="720" cy="820" r="22"/></g>
+ </svg></div><div class="copy">Naquela noite, durante uma coletiva de imprensa, o porta-voz Günter Schabowski anunciou novas regras de viagem.</div><div class="stamp">BERLIM ORIENTAL</div>
+</section>
+<section class="scene" style="left:7560px">
+ <div class="kicker">A DECLARAÇÃO</div><div class="head">“<em>IMEDIATAMENTE</em>”</div><div class="year">LIVE</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <rect x="90" y="180" width="760" height="520" fill="#344956" stroke="#2b2119" stroke-width="10"/>
+  <rect x="130" y="220" width="680" height="380" fill="#eadfc8" stroke="#2b2119" stroke-width="7"/>
+  <g fill="#75624e"><circle cx="470" cy="360" r="75"/><path d="M340 590l25-140q105-110 210 0l25 140z"/></g>
+  <path d="M210 650h520" stroke="#963e2b" stroke-width="10"/>
+  <path d="M470 700l-90 100h180z" fill="#b28a48" stroke="#2b2119" stroke-width="8"/>
+  <path d="M250 810h440" stroke="#2b2119" stroke-width="12"/>
+ </svg></div><div class="copy">Questionado sobre quando as regras entrariam em vigor, Schabowski respondeu que seriam aplicadas imediatamente.</div><div class="note">Uma resposta que mudou a noite</div>
+</section>
+<section class="scene" style="left:8640px">
+ <div class="kicker">A NOTÍCIA SE ESPALHA</div><div class="head">NINGUÉM<br><em>FICOU EM CASA</em></div><div class="year">MASSA</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path d="M100 250h740v500H100z" fill="#d5c4a3" stroke="#2b2119" stroke-width="9"/>
+  <path d="M170 340h600v280H170z" fill="#344956"/>
+  <path d="M210 390h520m-520 70h430m-430 70h490" stroke="#eadfc8" stroke-width="16"/>
+  <g fill="#963e2b" stroke="#2b2119" stroke-width="6"><circle cx="220" cy="790" r="35"/><circle cx="340" cy="760" r="40"/><circle cx="470" cy="800" r="38"/><circle cx="600" cy="760" r="42"/><circle cx="740" cy="790" r="36"/></g>
+  <g stroke="#2b2119" stroke-width="8" fill="#344956"><path d="M175 920l8-90q37-48 74 0l8 90M290 920l8-105q42-50 84 0l8 105M420 920l8-95q40-48 80 0l8 95M550 920l8-105q42-50 84 0l8 105M690 920l8-90q37-48 74 0l8 90"/></g>
+ </svg></div><div class="copy">A notícia se espalhou rapidamente. Milhares de pessoas foram até os postos de fronteira, exigindo passagem para Berlim Ocidental.</div><div class="note">Bornholmer Straße</div>
+</section>
+<section class="scene" style="left:9720px">
+ <div class="kicker">A FRONTEIRA SE ABRE</div><div class="head">OS PORTÕES<br><em>CEDERAM</em></div><div class="year">23:30</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path d="M170 160v660M770 160v660" stroke="#2b2119" stroke-width="22"/>
+  <path d="M170 180h600" stroke="#2b2119" stroke-width="20"/>
+  <g fill="#b28a48" stroke="#2b2119" stroke-width="9"><path d="M190 200h250v560H190z"/><path d="M500 200h250v560H500z"/></g>
+  <path d="M440 210l-70 20v510l70 20zM500 210l70 20v510l-70 20z" fill="#963e2b"/>
+  <path d="M470 160v670" stroke="#eadfc8" stroke-width="7" stroke-dasharray="14 16"/>
+  <path d="M280 470h380m-70-70l70 70-70 70" fill="none" stroke="#344956" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg></div><div class="copy">Na passagem de Bornholmer Straße, diante da pressão da multidão e sem instruções claras, os guardas abriram a fronteira.</div><div class="stamp">PASSAGEM LIBERADA</div>
+</section>
+<section class="scene" style="left:10800px">
+ <div class="kicker">A CELEBRAÇÃO</div><div class="head">O MURO<br><em>COMEÇA A CAIR</em></div><div class="year">1989</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path class="fill" d="M40 430h860v300H40z"/>
+  <path class="ink" d="M40 540h860M40 640h860M190 430v110m200 0v100m200-100v100m200-100v100"/>
+  <path d="M400 420l-60 90 75 60-90 85m260-240l-55 90 70 65-80 90" fill="none" stroke="#963e2b" stroke-width="16"/>
+  <g fill="#344956" stroke="#2b2119" stroke-width="7"><circle cx="160" cy="260" r="40"/><path d="M105 400l10-80q45-55 90 0l10 80z"/><circle cx="760" cy="250" r="42"/><path d="M700 400l10-90q50-60 100 0l10 90z"/></g>
+  <path d="M300 180l-55-90m55 90l75-80m330 80l-55-90m55 90l75-80" stroke="#b28a48" stroke-width="14" stroke-linecap="round"/>
+  <g fill="#b28a48"><path d="M420 750l-55 80 85-20zM560 750l-25 90 90-45zM700 750l-20 85 80-40z"/></g>
+ </svg></div><div class="copy">Pessoas atravessaram, se abraçaram e subiram no muro. Martelos começaram a atingir o concreto que havia separado uma geração inteira.</div><div class="note">A alegria atravessou a fronteira</div>
+</section>
+<section class="scene" style="left:11880px">
+ <div class="kicker">O LEGADO</div><div class="head">UMA FRONTEIRA<br><em>PERDEU A FORÇA</em></div><div class="year">1990</div>
+ <div class="art"><svg viewBox="0 0 940 950">
+  <path d="M60 730h820" stroke="#75624e" stroke-width="8"/>
+  <path d="M130 650V390h680v260" fill="#d7c8aa" stroke="#2b2119" stroke-width="9"/>
+  <path d="M250 650V460h440v190" fill="#344956" stroke="#2b2119" stroke-width="8"/>
+  <path d="M470 390V180m-110 90h220" stroke="#963e2b" stroke-width="12"/>
+  <g fill="#b28a48" stroke="#2b2119" stroke-width="7"><circle cx="270" cy="760" r="35"/><circle cx="390" cy="760" r="35"/><circle cx="510" cy="760" r="35"/><circle cx="630" cy="760" r="35"/></g>
+  <path d="M210 820q260 90 520 0" fill="none" stroke="#963e2b" stroke-width="12"/>
+  <path d="M170 200l60-60m-60 60l60 60m540-60l-60-60m60 60l-60 60" stroke="#b28a48" stroke-width="12"/>
+ </svg></div><div class="copy">O muro não desapareceu naquela noite, mas sua divisão perdeu a força. Em outubro de 1990, as duas Alemanhas foram reunificadas. A história nunca mais seria a mesma.</div><div class="stamp">3 DE OUTUBRO · 1990</div>
+</section>
+</div><div class="grain"></div>
+<div id="dbg"><input id="scrub" type="range" min="0" max="120000" value="0"><div id="clock">00:00 / 02:00</div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const W=1080,H=1920,DUR=120,world=$('#world'),scenes=$$('.scene');
+function fit(){const k=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+const cam={x:540,y:960,z:1},tl=gsap.timeline({paused:true});
+function applyCam(){world.style.transform='translate('+(540-cam.x*cam.z)+'px,'+(960-cam.y*cam.z)+'px) scale('+cam.z+')'}
+function moveTo(i,at){const x=i*W+540;tl.to(cam,{x,y:960,z:1.04,duration:1.15,ease:'power2.inOut',onUpdate:applyCam},at);tl.to(cam,{z:1.015,duration:2.4,ease:'sine.inOut',onUpdate:applyCam},at+1.15);}
+scenes.forEach((s,i)=>{
+ const art=s.querySelector('.art'),head=s.querySelector('.head'),copy=s.querySelector('.copy'),year=s.querySelector('.year'),k=s.querySelector('.kicker');
+ gsap.set([art,head,copy,year,k],{transformOrigin:'50% 50%'});
+ const start=i*10;
+ tl.fromTo(art,{y:95,rotation:i%2?1.4:-1.4,scale:.92},{y:0,rotation:0,scale:1,duration:1.3,ease:'power3.out'},start+.25);
+ tl.fromTo(head,{y:65,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out'},start+.65);
+ tl.fromTo(k,{x:-60,opacity:0},{x:0,opacity:1,duration:.65,ease:'power3.out'},start+.35);
+ tl.fromTo(year,{scale:.86,opacity:0},{scale:1,opacity:1,duration:.9,ease:'power2.out'},start+1.1);
+ tl.fromTo(copy,{y:70,opacity:0},{y:0,opacity:1,duration:1.0,ease:'power3.out'},start+2.1);
+ tl.to(art,{y:-18,rotation:i%2?-.8:.8,duration:4.6,ease:'sine.inOut'},start+2.1);
+ if(i<11) moveTo(i+1,start+9.05);
+});
+tl.set({}, {},DUR);
+function seek(t){tl.pause(t,false);applyCam();$('#scrub').value=Math.round(t*1000);clock()}
+function clock(){const t=tl.time(),m=String(Math.floor(t/60)).padStart(2,'0'),s=String(Math.floor(t%60)).padStart(2,'0');$('#clock').textContent=m+':'+s+' / 02:00'}
+function play(){tl.play(0)}
+tl.eventCallback('onUpdate',clock);tl.eventCallback('onComplete',()=>tl.pause());
+window.BANG_MOTION={duration:DUR,timeline:tl,seek,play};
+const q=new URLSearchParams(location.search);
+if(q.has('debug')){$('#dbg').style.display='block';$('#scrub').addEventListener('input',e=>seek(Number(e.target.value)/1000));}
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause()}if(e.key.toLowerCase()==='r')play()});
+document.fonts.ready.then(()=>{applyCam();if(!q.has('clean'))play()});
+</script>
+</body></html>
